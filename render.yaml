@@ -1,0 +1,13 @@
+# Render deployment for Mask-PII (Flask API + UI on one service), sized for the FREE plan.
+# - requirements.txt installs the spaCy model (en_core_web_md, ~420 MB RAM, fits in 512 MB)
+# - the app picks en_core_web_md automatically on Render (Render sets RENDER=true)
+# - gunicorn.conf.py sets the port, 1 worker, 2 threads and the timeout
+# - .python-version pins Python
+services:
+  - type: web
+    name: mask-pii
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn main:app
+    healthCheckPath: /health
